@@ -29,10 +29,14 @@
 .pie{width:220px;height:220px;border-radius:50%;flex-shrink:0;margin:0 auto;
   background:conic-gradient(#d55b5b 0 25%, #0a1628 25% 71.43%, #8a93a6 71.43% 76.96%, #c8963e 76.96% 88.84%, #2e8a4e 88.84% 100%);}
 .pie-legend{list-style:none;margin:0;padding:0;font-size:.9rem;flex:1;min-width:220px;}
-.pie-legend li{display:flex;align-items:center;gap:8px;margin:7px 0;}
+.pie-legend li{display:flex;align-items:center;gap:8px;margin:7px 0;white-space:nowrap;}
 .pie-legend .dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex-shrink:0;}
 .pie-legend .val{margin-left:auto;font-family:var(--font-mono);font-weight:700;}
-table tr.total td{background:var(--gold-light);font-weight:700;}
+.bilan{margin-top:16px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.bilan-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;font-size:.85rem;border-bottom:1px solid var(--border);}
+.bilan-row:last-child{border-bottom:none;}
+.bilan-row .b-amount{font-family:var(--font-mono);font-weight:700;text-align:right;white-space:nowrap;}
+.bilan-row.total{background:var(--gold-light);font-weight:700;}
 @media(max-width:640px){.header-inner{flex-direction:column;text-align:center;}h1{font-size:1.5rem;}.pie{width:180px;height:180px;}}
     </style>
     <!-- Google tag (gtag.js) -->
@@ -78,26 +82,21 @@ table tr.total td{background:var(--gold-light);font-weight:700;}
         <div class="pie-wrap">
             <div class="pie" role="img" aria-label="Répartition d'un chiffre d'affaires de 56 000 € : commission 14 000, charges 26 000, TVA 3 100, cotisations 6 650, revenu net 6 250"></div>
             <ul class="pie-legend">
-                <li><span class="dot" style="background:#d55b5b;"></span> Commission plateforme <span class="val">−14 000 €</span></li>
-                <li><span class="dot" style="background:#0a1628;"></span> Charges (véhicule, carburant…) <span class="val">−26 000 €</span></li>
+                <li><span class="dot" style="background:#d55b5b;"></span> Commission <span class="val">−14 000 €</span></li>
+                <li><span class="dot" style="background:#0a1628;"></span> Charges <span class="val">−26 000 €</span></li>
                 <li><span class="dot" style="background:#8a93a6;"></span> TVA <span class="val">−3 100 €</span></li>
-                <li><span class="dot" style="background:#c8963e;"></span> Cotisations sociales <span class="val">−6 650 €</span></li>
+                <li><span class="dot" style="background:#c8963e;"></span> Cotisations <span class="val">−6 650 €</span></li>
                 <li><span class="dot" style="background:#2e8a4e;"></span> Revenu net <span class="val">6 250 €</span></li>
             </ul>
         </div>
-        <table style="margin-top:16px;">
-            <thead>
-                <tr><th>Poste</th><th>Montant</th></tr>
-            </thead>
-            <tbody>
-                <tr><td data-label="Poste">Chiffre d'affaires (ce que paient les clients)</td><td data-label="Montant">56 000 €</td></tr>
-                <tr><td data-label="Poste">Commission plateforme (~25 %)</td><td data-label="Montant">−14 000 €</td></tr>
-                <tr><td data-label="Poste">Charges (véhicule, carburant, entretien…)</td><td data-label="Montant">−26 000 €</td></tr>
-                <tr><td data-label="Poste">TVA</td><td data-label="Montant">−3 100 €</td></tr>
-                <tr><td data-label="Poste">Cotisations sociales (EI au réel)</td><td data-label="Montant">−6 650 €</td></tr>
-                <tr class="total"><td data-label="Poste">Revenu net</td><td data-label="Montant">6 250 €/an · ≈ 520 €/mois</td></tr>
-            </tbody>
-        </table>
+        <div class="bilan">
+            <div class="bilan-row"><span>Chiffre d'affaires (ce que paient les clients)</span><span class="b-amount">56 000 €</span></div>
+            <div class="bilan-row"><span>Commission plateforme (~25 %)</span><span class="b-amount">−14 000 €</span></div>
+            <div class="bilan-row"><span>Charges (véhicule, carburant, entretien…)</span><span class="b-amount">−26 000 €</span></div>
+            <div class="bilan-row"><span>TVA</span><span class="b-amount">−3 100 €</span></div>
+            <div class="bilan-row"><span>Cotisations sociales (EI au réel)</span><span class="b-amount">−6 650 €</span></div>
+            <div class="bilan-row total"><span>Revenu net</span><span class="b-amount">6 250 €/an · ≈ 520 €/mois</span></div>
+        </div>
     </div>
 
     <h2><span class="h2-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg></span>Les coûts avant le premier client</h2>

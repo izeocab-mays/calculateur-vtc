@@ -261,6 +261,10 @@ tr:nth-child(even) { background: var(--gray-50); }
         flex-shrink: 0;
         white-space: nowrap;
     }
+
+    /* Footer : liens espacés sur mobile */
+    .footer > div:first-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; }
+    .footer > div:first-child a { margin: 0 !important; }
 }
 
 /* ---------- ACCESSIBILITÉ ---------- */
